@@ -141,7 +141,7 @@ admin-dashboard/
 ## 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/admin-dashboard.git
+git clone https://github.com/ajinkya029/Admin-Dashboard.git
 ```
 
 ---
