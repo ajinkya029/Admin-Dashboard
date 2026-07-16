@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Admin Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- =========================
+        SIDEBAR
+========================= -->
+
+    <aside class="sidebar">
+
+        <h2>Admin</h2>
+
+        <ul>
+
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-home"></i> Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="users.html">
+                    <i class="fa fa-users"></i> Users
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="analytics.html">
+                    <i class="fa fa-chart-line"></i> Analytics
+                </a>
+            </li>
+
+            <li>
+                <a href="products.html">
+                    <i class="fa fa-box"></i> Products
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <i class="fa fa-cog"></i> Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- =========================
+        MAIN CONTENT
+========================= -->
+
+    <main>
+
+        <!-- Header -->
+        <header>
+
+            <div>
+                <h1>Analytics Dashboard</h1>
+                <p>Monitor your business performance</p>
+            </div>
+
+            <button id="themeBtn">
+                <i class="fa-solid fa-moon"></i> Toggle Theme
+            </button>
+
+        </header>
+
+        <!-- =========================
+            ANALYTICS CARDS
+    ========================= -->
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Total Sales</h3>
+                <h2>$125,000</h2>
+                <small style="color:green;">▲ 12% This Month</small>
+            </div>
+
+            <div class="card">
+                <h3>Visitors</h3>
+                <h2>54,231</h2>
+                <small style="color:green;">▲ 8%</small>
+            </div>
+
+            <div class="card">
+                <h3>Orders</h3>
+                <h2>1,254</h2>
+                <small style="color:red;">▼ 2%</small>
+            </div>
+
+            <div class="card">
+                <h3>Conversion Rate</h3>
+                <h2>4.6%</h2>
+                <small style="color:green;">▲ 0.5%</small>
+            </div>
+
+        </section>
+
+        <!-- =========================
+            CHARTS
+    ========================= -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <h3>Monthly Sales</h3>
+
+                <canvas id="salesChart"></canvas>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Traffic Sources</h3>
+
+                <canvas id="trafficChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+            TOP PRODUCTS
+    ========================= -->
+
+        <section>
+
+            <h2>Top Performing Products</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Product</th>
+                        <th>Sales</th>
+                        <th>Revenue</th>
+                        <th>Growth</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Gaming Laptop</td>
+                        <td>540</td>
+                        <td>$86,000</td>
+                        <td style="color:green;">+15%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wireless Mouse</td>
+                        <td>420</td>
+                        <td>$18,500</td>
+                        <td style="color:green;">+10%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Mechanical Keyboard</td>
+                        <td>310</td>
+                        <td>$24,100</td>
+                        <td style="color:green;">+9%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Monitor</td>
+                        <td>280</td>
+                        <td>$41,000</td>
+                        <td style="color:red;">-2%</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <!-- =========================
+        JAVASCRIPT
+========================= -->
+
+    <script>
+
+        /*============================
+            Dark Theme Toggle
+        ============================*/
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", () => {
+
+            document.body.classList.toggle("dark");
+
+        });
+
+        /*============================
+            Monthly Sales Chart
+        ============================*/
+
+        new Chart(document.getElementById("salesChart"), {
+
+            type: "line",
+
+            data: {
+
+                labels: [
+                    "Jan", "Feb", "Mar", "Apr",
+                    "May", "Jun", "Jul", "Aug",
+                    "Sep", "Oct", "Nov", "Dec"
+                ],
+
+                datasets: [{
+
+                    label: "Sales",
+
+                    data: [
+                        12, 19, 15, 25, 30, 35,
+                        42, 40, 48, 52, 60, 68
+                    ],
+
+                    borderColor: "#0984e3",
+
+                    backgroundColor: "rgba(9,132,227,.15)",
+
+                    fill: true,
+
+                    tension: .4
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+
+                        display: true
+
+                    }
+
+                }
+
+            }
+
+        });
+
+        /*============================
+            Traffic Source Chart
+        ============================*/
+
+        new Chart(document.getElementById("trafficChart"), {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+
+                    "Direct",
+                    "Search",
+                    "Social",
+                    "Referral"
+
+                ],
+
+                datasets: [{
+
+                    data: [
+
+                        40,
+                        30,
+                        20,
+                        10
+
+                    ],
+
+                    backgroundColor: [
+
+                        "#0984e3",
+                        "#00b894",
+                        "#fdcb6e",
+                        "#e17055"
+
+                    ]
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom"
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

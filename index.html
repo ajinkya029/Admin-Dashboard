@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ===========================
+        SIDEBAR
+=========================== -->
+
+    <aside class="sidebar">
+
+        <h2><i class="fa-solid fa-layer-group"></i> Admin</h2>
+
+        <ul>
+
+            <li class="active">
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="users.html">
+                    <i class="fa-solid fa-users"></i>
+                    Users
+                </a>
+            </li>
+
+            <li>
+                <a href="analytics.html">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Analytics
+                </a>
+            </li>
+
+            <li>
+                <a href="products.html">
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ===========================
+        MAIN CONTENT
+=========================== -->
+
+    <main>
+
+        <!-- Header -->
+
+        <header>
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, Admin 👋</p>
+            </div>
+
+            <div class="header-right">
+
+                <input type="text" placeholder="Search...">
+
+                <button id="themeBtn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <img src="https://i.pravatar.cc/50" alt="Profile" class="avatar">
+
+            </div>
+
+        </header>
+
+        <!-- ===========================
+            DASHBOARD CARDS
+    =========================== -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-users fa-2x"></i>
+
+                <h3>Total Users</h3>
+
+                <h2>2,450</h2>
+
+                <small style="color:green;">
+                    ▲ +12%
+                </small>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-dollar-sign fa-2x"></i>
+
+                <h3>Revenue</h3>
+
+                <h2>$125,000</h2>
+
+                <small style="color:green;">
+                    ▲ +18%
+                </small>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-cart-shopping fa-2x"></i>
+
+                <h3>Orders</h3>
+
+                <h2>860</h2>
+
+                <small style="color:red;">
+                    ▼ -3%
+                </small>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-eye fa-2x"></i>
+
+                <h3>Visitors</h3>
+
+                <h2>18,450</h2>
+
+                <small style="color:green;">
+                    ▲ +9%
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+            REVENUE CHART
+    =========================== -->
+
+        <section class="card">
+
+            <h2>Revenue Overview</h2>
+
+            <canvas id="revenueChart"></canvas>
+
+        </section>
+
+        <br>
+
+        <!-- ===========================
+            RECENT ORDERS
+    =========================== -->
+
+        <section>
+
+            <h2>Recent Orders</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>#1001</td>
+                        <td>John Smith</td>
+                        <td>Completed</td>
+                        <td>$250</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>#1002</td>
+                        <td>Sarah Lee</td>
+                        <td>Pending</td>
+                        <td>$420</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>#1003</td>
+                        <td>Michael Brown</td>
+                        <td>Shipped</td>
+                        <td>$189</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>#1004</td>
+                        <td>Emily Clark</td>
+                        <td>Delivered</td>
+                        <td>$620</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>#1005</td>
+                        <td>James Wilson</td>
+                        <td>Cancelled</td>
+                        <td>$110</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <br>
+
+        <!-- ===========================
+            RECENT ACTIVITY
+    =========================== -->
+
+        <section class="card">
+
+            <h2>Recent Activity</h2>
+
+            <ul>
+
+                <li>✅ John created a new account.</li>
+
+                <li>📦 Product "Gaming Laptop" updated.</li>
+
+                <li>💰 New payment received.</li>
+
+                <li>📈 Monthly report generated.</li>
+
+                <li>⚙️ Settings updated successfully.</li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <!-- ===========================
+        JAVASCRIPT
+=========================== -->
+
+    <script>
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        /* Toggle Dark Theme */
+
+        themeBtn.onclick = () => {
+
+            document.body.classList.toggle("dark");
+
+        };
+
+        /* Revenue Chart */
+
+        new Chart(
+
+            document.getElementById("revenueChart"),
+
+            {
+
+                type: "line",
+
+                data: {
+
+                    labels: [
+                        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+                    ],
+
+                    datasets: [{
+
+                        label: "Revenue",
+
+                        data: [
+                            12000,
+                            18000,
+                            15000,
+                            22000,
+                            28000,
+                            35000,
+                            38000,
+                            42000,
+                            46000,
+                            50000,
+                            54000,
+                            61000
+                        ],
+
+                        borderColor: "#0984e3",
+
+                        backgroundColor: "rgba(9,132,227,.15)",
+
+                        fill: true,
+
+                        tension: .4
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    plugins: {
+
+                        legend: {
+
+                            display: true
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        );
+
+    </script>
+
+</body>
+
+</html>

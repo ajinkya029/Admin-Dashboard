@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Admin Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===========================
+        SIDEBAR
+=========================== -->
+
+    <aside class="sidebar">
+
+        <h2><i class="fa-solid fa-layer-group"></i> Admin</h2>
+
+        <ul>
+
+            <li>
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="users.html">
+                    <i class="fa-solid fa-users"></i>
+                    Users
+                </a>
+            </li>
+
+            <li>
+                <a href="analytics.html">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Analytics
+                </a>
+            </li>
+
+            <li>
+                <a href="products.html">
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="settings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ===========================
+        MAIN CONTENT
+=========================== -->
+
+    <main>
+
+        <!-- Header -->
+
+        <header>
+
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your account and application preferences</p>
+            </div>
+
+            <button id="themeBtn">
+                <i class="fa-solid fa-moon"></i> Toggle Theme
+            </button>
+
+        </header>
+
+        <!-- ===========================
+            PROFILE SETTINGS
+    =========================== -->
+
+        <section class="card">
+
+            <h2>Profile Information</h2>
+
+            <form id="profileForm">
+
+                <label>Full Name</label>
+
+                <input type="text" value="Admin User" required>
+
+                <br><br>
+
+                <label>Email Address</label>
+
+                <input type="email" value="admin@example.com" required>
+
+                <br><br>
+
+                <label>Phone Number</label>
+
+                <input type="tel" value="+1 234 567 890">
+
+                <br><br>
+
+                <button type="submit">
+                    Save Profile
+                </button>
+
+            </form>
+
+        </section>
+
+        <br>
+
+        <!-- ===========================
+            SECURITY SETTINGS
+    =========================== -->
+
+        <section class="card">
+
+            <h2>Security</h2>
+
+            <form id="passwordForm">
+
+                <label>Current Password</label>
+
+                <input type="password" placeholder="********" required>
+
+                <br><br>
+
+                <label>New Password</label>
+
+                <input type="password" placeholder="New Password" required>
+
+                <br><br>
+
+                <label>Confirm Password</label>
+
+                <input type="password" placeholder="Confirm Password" required>
+
+                <br><br>
+
+                <button type="submit">
+                    Update Password
+                </button>
+
+            </form>
+
+        </section>
+
+        <br>
+
+        <!-- ===========================
+            APPLICATION SETTINGS
+    =========================== -->
+
+        <section class="card">
+
+            <h2>Application Preferences</h2>
+
+            <label>
+
+                <input type="checkbox" checked>
+
+                Enable Email Notifications
+
+            </label>
+
+            <br><br>
+
+            <label>
+
+                <input type="checkbox" checked>
+
+                Enable Push Notifications
+
+            </label>
+
+            <br><br>
+
+            <label>
+
+                <input type="checkbox">
+
+                Maintenance Mode
+
+            </label>
+
+            <br><br>
+
+            <label>
+
+                Language
+
+            </label>
+
+            <br>
+
+            <select>
+
+                <option>English</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>German</option>
+
+            </select>
+
+        </section>
+
+        <br>
+
+        <!-- ===========================
+            SYSTEM INFORMATION
+    =========================== -->
+
+        <section class="card">
+
+            <h2>System Information</h2>
+
+            <table>
+
+                <tbody>
+
+                    <tr>
+                        <td><strong>Application Version</strong></td>
+                        <td>v1.0.0</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Server Status</strong></td>
+                        <td style="color:green;">Online</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Database</strong></td>
+                        <td>Connected</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Last Backup</strong></td>
+                        <td>Today - 02:30 AM</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <!-- ===========================
+        JAVASCRIPT
+=========================== -->
+
+    <script>
+
+        /* ===========================
+           Dark Mode Toggle
+        =========================== */
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", () => {
+
+            document.body.classList.toggle("dark");
+
+        });
+
+        /* ===========================
+           Save Profile
+        =========================== */
+
+        document.getElementById("profileForm")
+
+            .addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                alert("✅ Profile updated successfully!");
+
+            });
+
+        /* ===========================
+           Change Password
+        =========================== */
+
+        document.getElementById("passwordForm")
+
+            .addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                alert("🔒 Password updated successfully!");
+
+            });
+
+    </script>
+
+</body>
+
+</html>
